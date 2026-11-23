@@ -1,0 +1,114 @@
+{
+  "name": "python-study-ai-assistant",
+  "displayName": "Python Study AI Assistant",
+  "description": "Review, explain, and continue code with an OpenAI-compatible AI service.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:pythonStudyAi.toggleInlineCompletions",
+    "onCommand:pythonStudyAi.openAssistant",
+    "onCommand:pythonStudyAi.reviewCode",
+    "onCommand:pythonStudyAi.explainCode",
+    "onCommand:pythonStudyAi.continueCode",
+    "onCommand:pythonStudyAi.setApiKey",
+    "onCommand:pythonStudyAi.removeApiKey"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pythonStudyAi.openAssistant",
+        "title": "AI: 打开学习助手"
+      },
+      {
+        "command": "pythonStudyAi.toggleInlineCompletions",
+        "title": "AI: 开启/关闭行内代码补全"
+      },
+      {
+        "command": "pythonStudyAi.reviewCode",
+        "title": "AI: 检查选中代码"
+      },
+      {
+        "command": "pythonStudyAi.explainCode",
+        "title": "AI: 解释选中代码"
+      },
+      {
+        "command": "pythonStudyAi.continueCode",
+        "title": "AI: 辅助编写下一步代码"
+      },
+      {
+        "command": "pythonStudyAi.setApiKey",
+        "title": "AI: 设置 API Key"
+      },
+      {
+        "command": "pythonStudyAi.removeApiKey",
+        "title": "AI: 删除已保存的 API Key"
+      },
+      {
+        "command": "pythonStudyAi.predictNextLine",
+        "title": "AI: 预测下一行（幽灵代码）"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "pythonStudyAi.reviewCode",
+          "when": "editorTextFocus",
+          "group": "navigation@1"
+        },
+        {
+          "command": "pythonStudyAi.explainCode",
+          "when": "editorTextFocus",
+          "group": "navigation@2"
+        },
+        {
+          "command": "pythonStudyAi.continueCode",
+          "when": "editorTextFocus",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Python Study AI Assistant",
+      "properties": {
+        "pythonStudyAi.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "OpenAI API base URL."
+        },
+        "pythonStudyAi.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "OpenAI API model used for code assistance."
+        },
+        "pythonStudyAi.inlineCompletions.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Request AI code completions while typing. A confirmation is required before code context is sent in each VS Code session."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "pythonStudyAi.predictNextLine",
+        "key": "alt+\\",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}

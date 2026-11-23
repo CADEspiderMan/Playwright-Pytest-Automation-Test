@@ -17,13 +17,8 @@ def db_cursor():
     cursor = conn.cursor()
 
     # 建立用户表，初始状态为 "未激活"
-    cursor.execute('''CREATE TABLE users
-                      (
-                          id     INT,
-                          status TEXT
-                      )''')
-    cursor.execute('''INSERT INTO users
-                      VALUES (1001, "未激活")''')
+    cursor.execute('''CREATE TABLE users(id INT, status TEXT)''')
+    cursor.execute('''INSERT INTO users VALUES (1001, "未激活")''')
     conn.commit()
 
     # 【TODO 1】：使用魔法关键字把 cursor 游标交出去，并在这里暂停
@@ -86,9 +81,7 @@ def test_buy_vip_process(db_cursor, requests_mock):
 
     print("▶️ 4. 深入底层，进行数据库终极断言...")
     # 模拟后端代码成功执行后修改了数据库
-    db_cursor.execute('''UPDATE users
-                         SET status = "已激活"
-                         WHERE id = 1001''')
+    db_cursor.execute('''UPDATE users SET status = "已激活" WHERE id = 1001''')
 
     # 【TODO 5】：用游标执行 SQL 查询，查出 id 为 1001 的 status
     # 捞出数据，并断言状态是否等于 "已激活"

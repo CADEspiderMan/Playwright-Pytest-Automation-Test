@@ -62,7 +62,7 @@ def test_shopping_cart_flow(page):
 
     print("▶️ 2. 打开网页并登录...")
     # TODO: 调用 login_page 的方法打开网页，并使用 "standard_user" 和 "secret_sauce" 登录
-    login_page.navigate()  # 老师修改：拼写错误 novigate -> navigate
+    login_page.navigate()
     login_page.do_login("standard_user", "secret_sauce")  # 老师修改：对象名叫 login_page；账号密码必须是字符串，要加双引号
 
     print("▶️ 3. 登录成功，将背包加入购物车...")

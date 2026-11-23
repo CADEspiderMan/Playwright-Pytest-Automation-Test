@@ -38,7 +38,7 @@ df = pd.read_excel(r"E:\study\python\data\学生表.xlsx") #读取excel文件
             #二、数据过滤(筛选特定行)
 #1.单一条件过滤：
 # 筛选出年龄大于等于25岁的人
-# df_age_filtered = df[df["年龄"] >= 25]
+# df_age_filtered = df[["年龄"df] >= 25]
 # print("筛选：年龄大于25的人为：")
 # print(df_age_filtered)
 # print("-" * 30)

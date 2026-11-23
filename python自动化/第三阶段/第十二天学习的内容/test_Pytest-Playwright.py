@@ -33,4 +33,10 @@ def test_add_todo_item(page):
     # 请断言这个刚添加的新任务，在页面上是“可见的” (to_be_visible)
     expect(new_item).to_be_visible()
 
+#     expect
+#     配合的常见招式(Matchers):
+#       一、to_contain_text("文本"): 预期元素的内部包含某段文字(就是你现在用的这个，专门用来检查内容)。
+#       二、.to_be_visible(): 预期某个弹窗或按钮当前是“可见的”。
+#       三、to_have_value("值"): 预期某个输入框里面填的默认值是多少
+
     print("✅ 智能断言通过，Todo添加功能正常！")

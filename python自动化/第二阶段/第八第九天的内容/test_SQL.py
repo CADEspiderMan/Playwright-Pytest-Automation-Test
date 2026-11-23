@@ -13,14 +13,8 @@ def db_cursor():
     cursor = conn.cursor()
 
     # 准备初始数据：存入 10 台 iPhone
-    cursor.execute('''CREATE TABLE products
-                      (
-                          id    INT,
-                          name  TEXT,
-                          stock INT
-                      )''')
-    cursor.execute('''INSERT INTO products
-                      VALUES (1, "iPhone", 10)''')
+    cursor.execute('''CREATE TABLE products(id INT, name TEXT, stock INT)''')
+    cursor.execute('''INSERT INTO products VALUES (1, "iPhone", 10)''')
     conn.commit()
 
     # 【填空 1：把手电筒交出去，并在这里暂停等候】
